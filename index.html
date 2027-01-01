@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Mandarin Moo — Guided demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cow" viewBox="0 0 64 64">
+      <path fill="#d99a65" d="M17 23C10 19 10 8 16 8c2 5 5 9 10 11m13 0c5-2 8-6 10-11 6 0 6 11-1 15"/>
+      <path fill="#663f31" d="M19 24C7 14 1 20 3 27c1 7 12 9 18 5m22-8c12-10 18-4 16 3-1 7-12 9-18 5"/>
+      <path fill="#fff3dd" d="M15 30c0-9 7-14 17-14s17 5 17 14v11H15z"/>
+      <path fill="#714738" d="M15 30c0-8 6-13 14-14 0 7-3 12-14 16z"/>
+      <circle fill="#263733" cx="23" cy="34" r="2"/><circle fill="#263733" cx="41" cy="34" r="2"/>
+      <rect x="13" y="37" width="38" height="15" rx="7.5" fill="#efab97"/>
+      <path d="M24 43v2m16-2v2" stroke="#70493e" stroke-width="2.5" stroke-linecap="round"/>
+      <path fill="#f4c967" d="M28 57c0-6 8-6 8 0l1 2H27z"/><circle fill="#cc8532" cx="32" cy="59" r="2"/>
+    </symbol>
+    <symbol id="bell" viewBox="0 0 48 48">
+      <path d="M19 11V9a5 5 0 0 1 10 0v2" fill="none" stroke="#aa6628" stroke-width="3"/>
+      <path d="M14 16a10 10 0 0 1 20 0l2 12 5 6a2 2 0 0 1-2 4H9a2 2 0 0 1-2-4l5-6z" fill="#f7be52" stroke="#aa6628" stroke-width="2"/>
+      <path d="M18 17l-2 11m-5 6h26" stroke="#fff0ac" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M19 38a5 5 0 0 0 10 0" fill="#aa6628"/>
+    </symbol>
+    <symbol id="headphones" viewBox="0 0 48 48">
+      <path d="M9 27v-8a15 15 0 0 1 30 0v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <rect x="5" y="24" width="12" height="15" rx="5" fill="currentColor"/><rect x="31" y="24" width="12" height="15" rx="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="bubbles" viewBox="0 0 48 48">
+      <path d="M43 17v13a5 5 0 0 1-5 5h-3v7l-8-7h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M4 10a5 5 0 0 1 5-5h23a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H18l-8 7v-7H9a5 5 0 0 1-5-5z" fill="currentColor"/>
+      <path d="M13 16h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="gear" viewBox="0 0 48 48">
+      <path d="m20 4-2 7-6-1-5 8 4 5v3l-4 5 5 8 6-1 2 6h8l2-6 6 1 5-8-4-5v-3l4-5-5-8-6 1-2-7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+    <symbol id="meadow" viewBox="0 0 400 155">
+      <path fill="#fff" opacity=".72" d="M46 43a12 12 0 0 1 22-7 16 16 0 0 1 29 7zm245-7a14 14 0 0 1 24-8 17 17 0 0 1 29 8z"/>
+      <path fill="#a7d9ad" d="M0 107q75-67 169-19 68 26 128-11 48-27 103-8v86H0z"/>
+      <path fill="#73bb92" d="M0 118q91-22 158 10 64 23 132-6 53-23 110 1v32H0z"/>
+      <path fill="#fff0b4" d="m28 96 2 5 6 1-5 3 1 6-4-4-5 4 1-6-5-3 7-1zm340-20 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/>
+    </symbol>
+  </svg>
+
+  <header class="app-bar wrap">
+    <button class="cow-button" id="settings-open" aria-label="Settings" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#cow"/></svg></button>
+    <button class="brand" data-view="home" aria-label="Mandarin Moo — Home"><strong>Mandarin Moo</strong><span lang="zh-Hans">中文牛</span></button>
+    <div class="app-actions">
+      <label class="speed" id="speed-tile"><span>Speed</span><select id="speed" aria-label="Playback speed"><option value="slow">Slow</option><option value="normal">1×</option><option value="fast">Fast</option></select></label>
+      <div class="bank" id="bank-tile" role="status" aria-label="Moo Bank"><svg aria-hidden="true"><use href="#bell"/></svg><span id="balance">0 / 20</span></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="view" id="home" aria-labelledby="home-title">
+      <div class="greeting">
+        <div class="greeting-copy"><span class="badge">Interactive prototype</span><h1 id="home-title" tabindex="-1" lang="zh-Hans">多练多说，做中文大牛！</h1><p>Find your voice, one little practice at a time.</p></div>
+        <svg class="greeting-art" viewBox="0 0 400 155" aria-hidden="true"><use href="#meadow"/><use href="#cow" x="164" y="19" width="75" height="75"/><use href="#bell" x="114" y="45" width="28" height="28"/><use href="#bell" x="259" y="38" width="34" height="34"/></svg>
+      </div>
+      <div class="choose"><h2>Choose your practice</h2><span>Pick either mode to explore.</span></div>
+      <div class="modes">
+        <button class="mode recall" data-view="recall">
+          <span class="mode-art"><svg viewBox="0 0 400 155" aria-hidden="true"><use href="#meadow"/><circle cx="200" cy="76" r="51" fill="#fffefa" opacity=".88"/><use href="#headphones" x="166" y="43" width="68" height="68"/><use href="#bell" x="104" y="86" width="32" height="32"/><use href="#bell" x="262" y="67" width="40" height="40"/></svg></span>
+          <span class="mode-copy"><span class="label" lang="zh-Hans">跟说练习</span><strong>Recall</strong><span>Listen, then say it back.</span><span class="arrow" aria-hidden="true">→</span></span>
+        </button>
+        <button class="mode role" data-view="role">
+          <span class="mode-art"><svg viewBox="0 0 400 155" aria-hidden="true"><use href="#meadow"/><circle cx="200" cy="76" r="51" fill="#fffefa" opacity=".88"/><use href="#bubbles" x="167" y="44" width="66" height="66"/><use href="#cow" x="100" y="78" width="48" height="48"/><use href="#cow" x="253" y="66" width="59" height="59"/></svg></span>
+          <span class="mode-copy"><span class="label" lang="zh-Hans">两人对话</span><strong>Role Play</strong><span>Take your turn in a conversation.</span><span class="arrow" aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="view" id="recall" hidden aria-labelledby="recall-title">
+      <button data-view="home" class="soft">← Home</button><h1 id="recall-title" tabindex="-1">Recall <small lang="zh-Hans">跟说练习</small></h1>
+      <div class="practice">
+        <div class="scene recall"><svg viewBox="0 0 400 155" aria-hidden="true"><use href="#meadow"/><use href="#headphones" x="166" y="45" width="68" height="68"/></svg></div>
+        <div class="task"><span class="kicker">Sample · Level 1</span><h2>Listen, then say it back</h2><p>Play replays the prompt. Build Up lets you try one part at a time.</p><div class="examples"><button class="soft" data-stub="Play is silent in this prototype.">▶ Play</button><button class="soft" data-stub="Build Up would offer short chunks of a prompt here.">Build Up</button></div></div>
+      </div>
+      <div class="dock"><button class="primary" id="sample">Try sample practice</button><button class="soft" data-stub="Next would open another prompt. No lessons are loaded.">Next →</button></div>
+    </section>
+
+    <section class="view" id="role" hidden aria-labelledby="role-title">
+      <button data-view="home" class="soft">← Home</button><h1 id="role-title" tabindex="-1">Role Play <small lang="zh-Hans">两人对话</small></h1>
+      <div class="practice">
+        <div class="scene role"><svg viewBox="0 0 400 155" aria-hidden="true"><use href="#meadow"/><use href="#bubbles" x="167" y="45" width="66" height="66"/></svg></div>
+        <div class="task"><span class="kicker">Sample · Turn 1</span><h2>Your Move</h2><p>This is where the app tells you what to accomplish with your reply. No real story is loaded.</p><div class="examples"><button class="soft" data-stub="The partner’s line would play here. This demo has no audio.">▶ Play</button><button class="soft" data-stub="This would show the partner’s line. No real text is loaded.">Show text</button></div></div>
+      </div>
+      <div class="dock"><button class="primary" data-stub="This is a placeholder. No microphone access is requested.">Try speak button</button><button class="soft" data-stub="This would switch stories. No stories are loaded.">Change story</button></div>
+    </section>
+    <p id="notice" role="status"></p>
+    <footer><span>No real lessons, audio, or recordings.</span><button class="text" id="footer-guide" aria-haspopup="dialog">Quick guide</button></footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title" aria-describedby="guide-description">
+    <div class="guide-card">
+      <div class="guide-top"><span class="kicker">Quick guide · <span id="guide-count"></span></span><button class="text" id="guide-skip">Skip guide</button></div>
+      <div class="guide-body">
+        <div class="guide-icon" id="guide-art"><svg aria-hidden="true"><use id="guide-icon" href="#cow"/></svg></div>
+        <div class="guide-copy"><h2 id="guide-title" tabindex="-1"></h2><p id="guide-description"></p></div>
+      </div>
+      <div class="guide-bottom"><div class="steps" id="guide-steps" aria-hidden="true"></div><div class="dialog-actions"><button class="soft" id="guide-back">Back</button><button class="primary" id="guide-next">Next</button></div></div>
+    </div>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="panel">
+      <div class="panel-heading"><span class="kicker">Demo preferences</span><h2 id="settings-title" tabindex="-1">Settings</h2><p>These choices apply only to this standalone demo in this browser.</p></div>
+      <div class="setting-row"><div><h3>Quick guide</h3><p>See how the demo is laid out again.</p></div><button class="soft" id="replay">Replay guide</button></div>
+      <div class="setting-row danger-row"><div><h3>Clear local demo data</h3><p>Remove this demo’s saved progress, preferences and cache, and restart the guide.</p></div><button class="outline-danger" id="reset-open" aria-haspopup="dialog">Clear local data…</button></div>
+      <div class="dialog-actions"><button class="soft" id="settings-close">Done</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="reset-warning" role="alertdialog" aria-labelledby="warning-title" aria-describedby="warning-text">
+    <div class="panel">
+      <div class="panel-heading"><span class="kicker warning-tag">Step 1 of 2 · Warning</span><h2 id="warning-title">Clear local demo data?</h2><p id="warning-text">Your saved demo learning progress (sample Moo Bank bells), playback speed, and this demo’s cache will be permanently erased. The guides will reset. Nothing will be erased until you confirm on the next screen.</p></div>
+      <div class="dialog-actions"><button class="soft" id="warning-cancel" autofocus>Cancel</button><button class="outline-danger" id="reset-continue">Continue to confirmation</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="reset" role="alertdialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <div class="panel">
+      <div class="panel-heading"><span class="kicker warning-tag">Step 2 of 2 · Final confirmation</span><h2 id="reset-title">Permanently erase demo data?</h2><p id="reset-description">This erases your saved demo learning progress and preferences, clears this demo’s cache, and starts the first-use guide again. It won’t affect the real Mandarin Moo app or any other site.</p></div>
+      <p id="reset-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="soft" id="reset-cancel" autofocus>Cancel</button><button class="destructive" id="reset-confirm">Erase demo data and reset progress</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
